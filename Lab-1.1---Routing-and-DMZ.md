@@ -9,5 +9,8 @@
 
 ## Configuring Basic Routing on fw01
 * vyOS
-
 * DMZ is /29 -- remember during configuration
+* fw01 should be on the WAN, DMZ, and LAN
+* configure, commit save and exit **REMEMBER**
+* delete DHCP interfaces on all ports
+* `configure, set interfaces ethernet eth0 description SEC350-WAN, commit, save, exit`
