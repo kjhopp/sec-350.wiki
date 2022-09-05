@@ -19,6 +19,10 @@
 * connected on the WAN
 * username: katie -- sudo
 
+# vyOS
+* Remember to `commit` and `save`
+* have to do command `configure` before editing anything
+
 ## Configuring Basic Routing on fw01
 * vyOS
 * DMZ is /29 -- remember during configuration
@@ -66,6 +70,25 @@
 * now you should be able to ping google.com from web01
 
 ## Configuring log01
+* initially putting the log server on the DMZ network but then it will be placed on a server in another segmented area of the network
 
+## Configuring httpd on web01
+* `sudo yum update httpd`
+* `sudo firewall-cmd --permanent --add-service=http`
+* `sudo firewall-cmd --reload`
+* `sudo systemctl start httpd`
+
+## Testing httpd on web01 from rw01
+* Go under rw01 and edit the routes with an IP address of 172.16.50.2, /29 netmask, gateway 10.0.17.114
+* Should be able to see Apache HTTP Test Page at 172.16.50.3
+
+## Configuring rsysog services on log01
+* allow UDP and TCP 514 traffic -- `sudo firewall-cmd --add-port TCP 514`
+* modify etc/rsyslog.conf file
+* ![image](https://user-images.githubusercontent.com/56058382/188520040-d238f599-3a1f-43c9-85ed-09008b6e26cf.png)
+* restart rsyslog `systemctl restart rsyslog`
+
+## Configuring rsyslog client on web01
+* create file /etc/syslog.d/sec350.conf with the contents "user.notice @172.16.50.5"
 
 ## Reflection
