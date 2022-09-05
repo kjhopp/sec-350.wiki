@@ -9,3 +9,5 @@
 
 ## Configuring Basic Routing on fw01
 * vyOS
+
+* DMZ is /29 -- remember during configuration
