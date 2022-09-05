@@ -33,6 +33,39 @@
 * ![image](https://user-images.githubusercontent.com/56058382/188518300-a11cbcc8-c80e-469e-901c-047fce5dc2b0.png)
 * for DMZ -- make sure to put the subnet as /29 not /24
 
+## Gateway and DNS
+* `set protocols static route 0.0.0.0/0 next-hop 10.0.17.2`
+* `set system name-server 10.0.17.2`
+* `commit`
+* `save`
+* fw01 should now be able to ping google.com
+
+## Configure web01
+* web01 is a CentOS web server on the DMZ Network and network adapter should be on the SEC350-DMZ network
+* set IP address using `nmtui`-- automatically connect 
+* create sudo user
+* fw01 should be pingable from web01 
+* every system on the DMZ has a gateway and DNS of **172.16.50.2**
+* web01 should not be able to ping google.com or 8.8.8.8 but be able to ping fw01
+
+## Configuring fw01 for NAT and DNS Forwarding on fw01
+* `configure`
+* `set nat source rule 10 description "NAT FROM DMZ to WAN"`
+* `set nat source rule 10 outbound-interface eth0`
+* `set nat source rule 10 source address 172.16.50.0/29`
+* `set nat source rule 10 translation address masquerade`
+* `commit`
+* `save`
+* this should look like:
+* ![image](https://user-images.githubusercontent.com/56058382/188519135-3ee5bbd7-1637-4a0c-b8d3-753186f0c1f3.png)
+* now web01 should be able to ping by IP but not hostname
+
+## Configuring fw01 for DNS Forwarding
+* tells fw01 to forward DNS requests from the interface on DMZ:
+* ![image](https://user-images.githubusercontent.com/56058382/188519223-f74c5040-72b6-451d-b6f0-3ee04c46c573.png)
+* now you should be able to ping google.com from web01
+
+## Configuring log01
 
 
 ## Reflection
