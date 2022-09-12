@@ -10,6 +10,8 @@
 ### rw01
 * **WAN/24** -- 10.0.17.14
 
+# Lab 1.1: Routing and DMZ
+
 ## Architecture
 ![image](https://user-images.githubusercontent.com/56058382/188476887-fc9674a8-cb7b-4247-aaa8-9b2a63989212.png)
 
