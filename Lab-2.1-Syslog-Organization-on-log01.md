@@ -31,7 +31,16 @@
 
 ## rw01 -- ssh -- web01
 * ssh from mgmt01 to web01 (172.16.50.3) and make three failed attempts to create a log
-* On log01, go to 
+* On log01, go to /var/log/remote-syslog/localhost
+* Find the file sshd.log created by web01 and the failed attempts should be under that file
+
+## fw01: Logging Authorization Events
+* Here we will adjust the vyos configuration to sned authentication messages from fw01 to log01
+* On fw01: `set system syslog host 172.16.50.5 facility authpriv level info` `commit` `save`
+* Exit out of vyos until the login screen appears -- have some failed logins
+* Install tree on log01 `yum install tree`
+* On log01 you can see the logs easier if you type in `tree /var/log/remote-syslog/`
+* When you cat the login file on fw01 you should see the failed login and successful login on fw01
 
 ## Troubleshooting/Reflection
 > In this lab I only had one major hiccup that set me back and that was an issue with my configuration on the fw01 UDP configuration. I had the firewall allowing a port connection to port 3000 and not port 514. Another reflection on this lab would be to carefully check my configurations and reference my network diagram when it gets confusing what network each machine or service is on. 
