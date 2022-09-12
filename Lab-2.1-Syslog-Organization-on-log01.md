@@ -16,3 +16,6 @@
 * Switch to sudo user `sudo -i`
 * Change directories `cd /etc/rsyslog.d`
 * wget the file on gmcyber's GitHub `wget https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf`
+
+## Troubleshooting/Reflection
+> In this lab I only had one major hiccup that set me back and that was an issue with my configuration on the fw01 UDP configuration. I had the firewall allowing a port connection to port 3000 and not port 514. Another reflection on this lab would be to carefully check my configurations and reference my network diagram when it gets confusing what network each machine or service is on. 
