@@ -13,3 +13,6 @@
 * add sudo user `katie`
 
 ## log01: Log Organization
+* Switch to sudo user `sudo -i`
+* Change directories `cd /etc/rsyslog.d`
+* wget the file on gmcyber's GitHub `wget https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf`
