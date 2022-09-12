@@ -57,7 +57,19 @@
 * Open ports on log01: 1515/tcp, 1514/tcp, 514/tcp, 514/udp, 55000/tcp, 443/tcp
 * `firewall-cmd --addport=PORT/TYPE`
 * You should now be able to access wazuh via 172.16.50.5
-* Now we will change log01 from the DMZ (not secure) to the LAN
+
+## Move log01 from DMZ to LAN
+Now we will change log01 from the DMZ (not secure) to the LAN
 * Change log01 to LAN on vcenter
 * Change IP using nmtui on log to 172.16.**150**.5
+* Change IPs on /etc/rsyslog.d/sec350.conf
+* On fw01 set syslog host `set system syslog host 172.16.150.5 facility authpriv level info`
+* Remove current syslog host with `delete system syslog host 172.16.50.5`
+
+## Wazuh/OSSEC Agent on web01
+* Go to https://172.16.150.5 now for Wazuh
+* Configure a new agent with the following: Redhat/CentoS, CentOS 6 or higher, x86_64, 172.16.150.5, default, Run this command on your web01 server, Start the Wazuh agent on web01
+* Try an a failed ssh attempt from mgmt01 to web01
+* Under Security events on Wazuh the log of that ssh should be at the bottom of the screen
+
 
