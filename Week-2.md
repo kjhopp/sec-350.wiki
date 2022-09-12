@@ -1,9 +1,11 @@
-# Current Configuration
+## Current Configuration
 
 [9_11 Technical Drawing.pdf](https://github.com/kjhopp/sec-350/files/9544320/9_11.Technical.Drawing.pdf)
 
+# Lab 2.1: Syslog Organization on log01
 
-## mgmt01
+## mgmt01 
+
 * xubuntu machine
 * Install Chrome Remote Desktop -- add extension, allow all permissions, add device on champlain GMail, can connect on any device logged into my Google account 
 * [Tutorial on GRD](https://drive.google.com/file/d/1ZARElhYJCxz4RzmMm5wVCmv82wpvYjz4/view)
@@ -44,3 +46,5 @@
 
 ## Troubleshooting/Reflection
 > In this lab I only had one major hiccup that set me back and that was an issue with my configuration on the fw01 UDP configuration. I had the firewall allowing a port connection to port 3000 and not port 514. Another reflection on this lab would be to carefully check my configurations and reference my network diagram when it gets confusing what network each machine or service is on. 
+
+# Lab 2.2: Wazuh
