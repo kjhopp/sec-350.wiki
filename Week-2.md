@@ -48,3 +48,16 @@
 > In this lab I only had one major hiccup that set me back and that was an issue with my configuration on the fw01 UDP configuration. I had the firewall allowing a port connection to port 3000 and not port 514. Another reflection on this lab would be to carefully check my configurations and reference my network diagram when it gets confusing what network each machine or service is on. 
 
 # Lab 2.2: Wazuh
+
+## Installation
+* Wazuh -- ELk based SIEMS
+* Install Wazuh on log01: `curl -sO https://packages.wazuh.com/4.3/wazuh-install.sh && sudo bash ./wazuh-install.sh -a`
+
+## Firewall
+* Open ports on log01: 1515/tcp, 1514/tcp, 514/tcp, 514/udp, 55000/tcp, 443/tcp
+* `firewall-cmd --addport=PORT/TYPE`
+* You should now be able to access wazuh via 172.16.50.5
+* Now we will change log01 from the DMZ (not secure) to the LAN
+* Change log01 to LAN on vcenter
+* Change IP using nmtui on log to 172.16.**150**.5
+
