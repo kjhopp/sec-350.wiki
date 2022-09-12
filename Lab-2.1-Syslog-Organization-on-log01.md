@@ -17,5 +17,21 @@
 * Change directories `cd /etc/rsyslog.d`
 * wget the file on gmcyber's GitHub `wget https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf`
 
+## Restart rsyslog and test
+* **REMEMBER TO RESTART rsyslog**
+* Stay in the /etc/rsyslog.d directory
+* Restart rsyslog on log01 `systemctl restart rsyslog`
+* On web01 send the following via logger: `logger -t SEC350 Testing web01->log01 custom rsyslog configuration`
+* That should now show up under `cat /var/log/remote-syslog/localhost/FILENAME'
+* The file name above can be found via `ls -lR --color /var/remote-syslog/
+
+## web01: Logging Authorization Events
+* Modify the `/etc/rsyslog.d/sec350.conf` file and add `authpriv.* @172.16.50.2` underneath the current user notice
+* Restart rsyslog web01 service after you modify the file
+
+## rw01 -- ssh -- web01
+* ssh from mgmt01 to web01 (172.16.50.3) and make three failed attempts to create a log
+* On log01, go to 
+
 ## Troubleshooting/Reflection
 > In this lab I only had one major hiccup that set me back and that was an issue with my configuration on the fw01 UDP configuration. I had the firewall allowing a port connection to port 3000 and not port 514. Another reflection on this lab would be to carefully check my configurations and reference my network diagram when it gets confusing what network each machine or service is on. 
