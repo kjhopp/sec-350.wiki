@@ -29,3 +29,44 @@
 * You should now see the failed message in those logs
 * This shows that the WAN-to-DMZ vai eth0 was invoked
 
+## Configuring fw-mgmt
+* Using the above techniques we will configure fw-01
+* mgmt01 should be able to ping log01 (172.16.200.10)
+
+## Create LAN and MGMT zones on fw-mgmt
+* Create zones and assign correct interfaces with the following commands: 
+* zones: `set zone-policy zone LAN from MGMT firewall name 'MGMT-to-LAN'` `set zone-policy zone LAN interface 'eth0'` `set zone-policy zone MGMT from LAN firewall name 'LAN-to-MGMT'` `set zone-policy zone MGMT interface 'eth1'`
+* interfaces: `set interfaces ethernet eth0 address '172.16.150.3/24'` `set interfaces ethernet eth0 description 'KATIE-LAN'` `set interfaces ethernet eth1 address '172.16.200.2/28'` `set interfaces ethernet eth1 description 'KATIE-MGMT'`
+* Create a LAN-to-MGMT firewall that will allow 514/udp from LAN to log01, 1514/tcp to from LAN to log01, 443/tcp from mgmt01 on LAN to log01,  all ICMP to log01 from LAN, allows traffic back through the related firewall
+* Use the following commands to do so: `set firewall name LAN-to-MGMT default-action 'drop'`
+`set firewall name LAN-to-MGMT enable-default-log`
+`set firewall name LAN-to-MGMT rule 1 action 'accept'`
+`set firewall name LAN-to-MGMT rule 1 state established 'enable'`
+`set firewall name LAN-to-MGMT rule 10 action 'accept'`
+`set firewall name LAN-to-MGMT rule 10 description 'SYSLOG to log01'`
+`set firewall name LAN-to-MGMT rule 10 destination address '172.16.200.10'`
+`set firewall name LAN-to-MGMT rule 10 destination port '514'`
+`set firewall name LAN-to-MGMT rule 10 protocol 'udp'`
+`set firewall name LAN-to-MGMT rule 20 action 'accept'`
+`set firewall name LAN-to-MGMT rule 20 description 'wazuh-agent to log01'`
+`set firewall name LAN-to-MGMT rule 20 destination address '172.16.200.10'`
+`set firewall name LAN-to-MGMT rule 20 destination port '1514'`
+`set firewall name LAN-to-MGMT rule 20 protocol 'tcp'`
+`set firewall name LAN-to-MGMT rule 30 action 'accept'`
+`set firewall name LAN-to-MGMT rule 30 description 'https to log01 from mgmt01'`
+`set firewall name LAN-to-MGMT rule 30 destination address '172.16.200.10'`
+`set firewall name LAN-to-MGMT rule 30 destination port '443'`
+`set firewall name LAN-to-MGMT rule 30 protocol 'tcp'`
+`set firewall name LAN-to-MGMT rule 40 action 'accept'`
+`set firewall name LAN-to-MGMT rule 40 description 'ping log01 from mgmt01'`
+`set firewall name LAN-to-MGMT rule 40 destination address '172.16.200.10'`
+`set firewall name LAN-to-MGMT rule 40 protocol 'icmp'`
+* Now you want to create a MGMT-to-LAn firewall that will allow MGMT to initiate any connection
+* Use the following commands: `set firewall name MGMT-to-LAN default-action 'drop'`
+`set firewall name MGMT-to-LAN enable-default-log`
+`set firewall name MGMT-to-LAN rule 1 action 'accept'`
+
+## Reflection
+
+
+ 
