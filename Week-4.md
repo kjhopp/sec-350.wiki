@@ -13,21 +13,29 @@
 
 ## Configuring fw01
 * Create firewall zones to interface eth0, eth1, and eth2
-* `set zone-policy zone WAN interface eth0` `set zone-policy zone DMZ interface eth1` `set zone-policy zone LAN interface eth2`
+  * `set zone-policy zone WAN interface eth0`
+  * `set zone-policy zone DMZ interface eth1` 
+  * `set zone-policy zone LAN interface eth2`
 
 ## Creating Default Drop Rules across fw01
 
 ## WAN and DMZ
 * Create firewall for WAN to DMZ and DMZ to WAZ
 * They will have a default drop directive and it will log any violations of that firewall
-* On fw01 use the following commands `set firewall name WAN-to-DMZ default-action drop` `set firewall name WAN-to-DMZ enable-default-log` `set firewall name DMZ-to-Wan default action drop` `set firewall name DMZ-to-WAN enable-default-log`
-* Set the zone policy accordingly: `set zone-policy zone DMZ from WAN firewall name WAN-to-DMZ` `set zone-policy zone WAN from DMZ firewall name DMZ-to-WAN`
+* On fw01 use the following commands:
+  * `set firewall name WAN-to-DMZ default-action drop`
+  * `set firewall name WAN-to-DMZ enable-default-log`
+  * `set firewall name DMZ-to-Wan default action drop`
+  * `set firewall name DMZ-to-WAN enable-default-log`
+* Set the zone policy accordingly: 
+  * `set zone-policy zone DMZ from WAN firewall name WAN-to-DMZ` 
+  * `set zone-policy zone WAN from DMZ firewall name DMZ-to-WAN`
 * It will mess things up if you do not set the zones
 * Commit and save
 * Now when you try to c connect to web01 from rw01 it should fail (both a ping and curl to 172.16.50.3 should fail)
 * On fw01 you can monitor the firewall logs with this command: `tail -f /var/log/messages | grep WAN`
 * You should now see the failed message in those logs
-* This shows that the WAN-to-DMZ vai eth0 was invoked
+* This shows that the WAN-to-DMZ via eth0 was invoked
 
 ## Configuring fw-mgmt
 * Using the above techniques we will configure fw-01
@@ -35,8 +43,16 @@
 
 ## Create LAN and MGMT zones on fw-mgmt
 * Create zones and assign correct interfaces with the following commands: 
-* zones: `set zone-policy zone LAN from MGMT firewall name 'MGMT-to-LAN'` `set zone-policy zone LAN interface 'eth0'` `set zone-policy zone MGMT from LAN firewall name 'LAN-to-MGMT'` `set zone-policy zone MGMT interface 'eth1'`
-* interfaces: `set interfaces ethernet eth0 address '172.16.150.3/24'` `set interfaces ethernet eth0 description 'KATIE-LAN'` `set interfaces ethernet eth1 address '172.16.200.2/28'` `set interfaces ethernet eth1 description 'KATIE-MGMT'`
+* zones: 
+  * `set zone-policy zone LAN from MGMT firewall name 'MGMT-to-LAN'` 
+  * `set zone-policy zone LAN interface 'eth0'` 
+  * `set zone-policy zone MGMT from LAN firewall name 'LAN-to-MGMT'` 
+  * `set zone-policy zone MGMT interface 'eth1'`
+* interfaces: 
+  * `set interfaces ethernet eth0 address '172.16.150.3/24'` 
+  * `set interfaces ethernet eth0 description 'KATIE-LAN'` 
+  * `set interfaces ethernet eth1 address '172.16.200.2/28'` 
+  * `set interfaces ethernet eth1 description 'KATIE-MGMT'`
 * Create a LAN-to-MGMT firewall that will allow 514/udp from LAN to log01, 1514/tcp to from LAN to log01, 443/tcp from mgmt01 on LAN to log01,  all ICMP to log01 from LAN, allows traffic back through the related firewall
 * Use the following commands to do so: 
   * `set firewall name LAN-to-MGMT default-action 'drop'`
@@ -63,9 +79,10 @@
   * `set firewall name LAN-to-MGMT rule 40 destination address '172.16.200.10'`
   * `set firewall name LAN-to-MGMT rule 40 protocol 'icmp'`
 * Now you want to create a MGMT-to-LAn firewall that will allow MGMT to initiate any connection
-* Use the following commands: `set firewall name MGMT-to-LAN default-action 'drop'`
-`set firewall name MGMT-to-LAN enable-default-log`
-`set firewall name MGMT-to-LAN rule 1 action 'accept'`
+* Use the following commands: 
+  * `set firewall name MGMT-to-LAN default-action 'drop'`
+  * `set firewall name MGMT-to-LAN enable-default-log`
+  * `set firewall name MGMT-to-LAN rule 1 action 'accept'`
 
 ## Reflection
 
