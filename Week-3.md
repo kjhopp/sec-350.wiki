@@ -17,5 +17,5 @@
 * Create two failed login attempts with an unknown user
 * Now on Wazuh under Security Events there should be a log for an failed login with the detailed timestamp information
 
-## Lab 3.2: Lab 3.2 - Segmentation
-> Firewall Configuration
+## Lab 3.2: Segmentation
+> Firewall Configuration in Code
