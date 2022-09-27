@@ -85,6 +85,8 @@
   * `set firewall name MGMT-to-LAN rule 1 action 'accept'`
 
 ## Reflection
+> In this lab I got very familiar with setting up a firewall within vyos using different ports and protocols. Most of the troubles with this lab included me either having some typos, which are common in the command line or missing a part of firewall configuration like the zones. I now feel fairly confident setting up firewalls within vyos and I think that as I keep doing more and more labs within this environment I am getting to the point where I don't need to look at the configuration diagram I made previously. 
+> I also had to refresh a bit about where the apache welcome file should be (put the index.html in /var/www/html and not /etc/httpd/conf which is a configuration)
 
 
  
