@@ -24,3 +24,10 @@
 * Also make sure that fw01 is only listening for ssh on the LAN interface  (172.16.150.2) and not all interfaces (0.0.0.0/0)
 * ssh should service should look like this:
 > ![image](https://user-images.githubusercontent.com/56058382/193616571-0b0982ec-7071-4fe8-a8d1-b045ea5bbc14.png)
+
+## Key Generation on rw01
+* Create keypair that will be used only for ssh access to jump
+* Go to `/home/katie` -- `mkdir keys` -- `keygen` -- put key pair in that keys directory
+* Key generation should now look like this:
+> ![image](https://user-images.githubusercontent.com/56058382/193616977-33011acb-cead-438c-aa6c-5dae689463db.png)
+
