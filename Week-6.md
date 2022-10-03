@@ -9,3 +9,7 @@
 * rw01 should now be able to curl http://172.16.50.114/index.html (web01)
 
 ## The Jump Box
+* Configure jump with the following configurations: 
+  * network: DMZ Network
+  * ip address: 172.16.50.4/29 -- 
+  * hostname: jump -- `cd /etc` -- `sudo nano hostname` -- change hostname
