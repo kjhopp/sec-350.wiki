@@ -14,4 +14,6 @@
   * ip address: 172.16.50.4/29
     * To configure the ip and network go to `/etc/netplan` -- `sudo nano 00-installer-config.yaml` -- update with the following syntax:
     * > ![image](https://user-images.githubusercontent.com/56058382/193611846-fffd1e4e-fc67-4ade-b377-86b6f9a918fa.png)
+    * Apply changes with `sudo netplan apply`
   * hostname: jump -- `cd /etc` -- `sudo nano hostname` -- change hostname
+
