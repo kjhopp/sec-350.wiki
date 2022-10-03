@@ -17,3 +17,5 @@
     * Apply changes with `sudo netplan apply`
   * hostname: jump -- `cd /etc` -- `sudo nano hostname` -- change hostname
 
+## Firwalls and SSH
+* 
