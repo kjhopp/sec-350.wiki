@@ -92,5 +92,3 @@
 
 ## Configuring rsyslog client on web01
 * create file /etc/syslog.d/sec350.conf with the contents "user.notice @172.16.50.5"
-
-## Reflection
