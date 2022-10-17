@@ -32,15 +32,11 @@
 > ![image](https://user-images.githubusercontent.com/56058382/193616977-33011acb-cead-438c-aa6c-5dae689463db.png)
 
 ## Passwordless user on jump
-
-## Port Forward TCP/22 -> Jump
-
-## Create an account for the internal admin
-
-## Wazuh agent on Jump
+* To create a passwordless user on jump you need to use the following command: `adduser `
+* Need to have the key pair on rw01 transferred over to jump 
 
 ## Reflection
-> 
+> The only major hiccup I had with the lab was an issue with the keypair. I learned how to remove the static route on rw01 in order to do port forwarding which was very informative to do. Then after that I had to update the firewall rules, zones and other applicable configurations. This lab required a bit of troubleshooting with some misconfigured networks within the vcenter, but overall did not have too many roadblocks. 
 
 
 
