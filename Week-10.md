@@ -1,10 +1,46 @@
 # Lab 10.1 Enterprise
 
 ## AD/DNS
+* Configure mgmt02 to be a Windows Domain Controller (yourname.local)
+* Configure forward and reverse dns records for all your hosts except for traveler and wks1
+* For edge01, use the LAN IP
+* for fw-mgmt, use the MGMT IP
+* join wks1 to the domain.
+* This will require an initially permissive set of LAN-to-MGMT rules such that the 172.16.150.0/24 subnet can initiate connections to the DC.
 
 ## ca 
+* Note, rocky has a root user with the default champlain credentials.
+* This system goes on the MGMT Network with the IP address of 172.16.200.12/28
+* This system should be called ca-yourname
+* reset the root password
+* create a named sudo user
+* put it in DNS
+* You should only be able to access this system from mgmt01 using ssh, this will require host firewall changes on ca  and on fw-mgmt to include host-rich firewall rules that restrict by source address and destination port/protocol.
+* a LAN-to-MGMT rule for CA management from mgmt01
 
 ## Linux Certificate Authority
+Create a linux certificate authority, there are several different ways to do this.  Rocky Linux is not mainstream yet but it is very similar to CentOS 8 and RHEL 8.  One package to explore would be easy-rsa.
+
+The certificate for your ca should have the following defaults:
+
+COUNTRY    "US"  
+PROVINCE   "Vermont"  
+CITY       "Burlington"  
+ORG        "Champlain College"  
+EMAIL      "admin@sec350.net"  
+OU         "SEC350"  
+
+## nginx
+* create a key and certificate signing request on nginx
+* transfer the csr from nginx to ca
+* sign the nginx certificate
+* return the signed certificate to nginx
+* configure nginx for ssl
+* on wks1, import your ca.crt and make sure your ca's public certificate is trusted as a Root Certificate Authority.
+* make sure that nginx's "Common name" matches the the name in DNS
+
+
+## Reflection
 
 
 
