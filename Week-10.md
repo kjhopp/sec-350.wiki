@@ -2,6 +2,13 @@
 > Dealing with CA's is not an uncommon activity for Networking, Cyber Security and System Administration professionals.  You've been given a new Rocky Linux system called ca.
 Your job is to install a certificate authority on this system so that certificates can be signed and issued to nginx and http services can be migrated to https/tls.
 
+## CA Machine
+### Firewall Rules
+Enable Firewall: `systemctl enable firewalld`  
+Reload Firewall: `firewall-cmd -- reload`  
+Remove SSH Service: `firewall-cmd --zone=public --remove-service=ssh
+`  
+
 ## AD/DNS
 ### Configure mgmt02 to be a Windows Domain Controller (yourname.local)
 
