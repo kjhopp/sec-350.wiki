@@ -1,7 +1,11 @@
 # Lab 10.1 Enterprise
+> Dealing with CA's is not an uncommon activity for Networking, Cyber Security and System Administration professionals.  You've been given a new Rocky Linux system called ca.
+Your job is to install a certificate authority on this system so that certificates can be signed and issued to nginx and http services can be migrated to https/tls.
 
 ## AD/DNS
-* Configure mgmt02 to be a Windows Domain Controller (yourname.local)
+### Configure mgmt02 to be a Windows Domain Controller (yourname.local)
+
+
 * Configure forward and reverse dns records for all your hosts except for traveler and wks1
 * For edge01, use the LAN IP
 * for fw-mgmt, use the MGMT IP
