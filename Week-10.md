@@ -3,11 +3,27 @@
 Your job is to install a certificate authority on this system so that certificates can be signed and issued to nginx and http services can be migrated to https/tls.
 
 ## CA Machine
+### Configuration
+* Rocky -- use nmtui
+* On the MGMT network with IP: 172.16.200.12/28
+* Change name of system to be ca-katie
+* Reset root password
+* Create sudo user
+* Put it on the DNS
+
 ### Firewall Rules
+> This system should only be accessed from mgmt01 using ssh 
 Enable Firewall: `systemctl enable firewalld`  
 Reload Firewall: `firewall-cmd -- reload`  
 Remove SSH Service: `firewall-cmd --zone=public --remove-service=ssh
 `  
+Create a rich rule that only allows mgmt to be able to ssh into ca: `firewall-cmd --permanent --zone=public --add-rich-rule='rule family="ipv4" source address="172.16.200.11/28" service name="ssh" accept'`
+Reload Firewall: `firewall-cmd --reload`
+
+### Certificate Authority
+Install epel-realease and easy-rsa: `sudo yum install epel-release` `sudo yum install easy-rsa`  
+
+
 
 ## AD/DNS
 ### Configure mgmt02 to be a Windows Domain Controller (yourname.local)
