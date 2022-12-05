@@ -37,4 +37,23 @@ Add the following to local_rule.xml:
 Restart manager:  
 ![image](https://user-images.githubusercontent.com/56058382/205697387-702d51cf-2e2a-409d-a781-8b7c58c6c4c4.png)  
 
+## Generating a Sysmon Event
+> I installed and used PsExec to generate a Sysmon event – You can use PuTTy or filezilla as well  
+  
+Install PsExec on this [website](http://learn.microsoft.com/en-us/sysinternals/downloads/psexec):  
+![image](https://user-images.githubusercontent.com/56058382/205705541-5a7e5ed1-8a76-43b5-af80-832a41266df7.png)  
+  
+Start the PsExec Application:  
+![image](https://user-images.githubusercontent.com/56058382/205705670-c75cabb5-09de-41a4-a12b-9c701f79ba2c.png)  
+  
+Once that is installed use the following command to open up a command prompt:
+![image](https://user-images.githubusercontent.com/56058382/205705867-c84acee9-2070-4a25-a6a0-bc0e58562846.png)  
+  
+That event should show up in the Windows event on wks1:  
+![image](https://user-images.githubusercontent.com/56058382/205705980-60901134-cd5e-4718-809a-2edde9bf22ea.png)  
+![image](https://user-images.githubusercontent.com/56058382/205706022-7f8b25f9-9d7b-45a0-82db-30f3e9d31d0c.png)  
+  
+That same event should show up on wazuh and you should be getting sysmon alerts:
+![image](https://user-images.githubusercontent.com/56058382/205706059-40e1dcad-e81d-4070-ab1a-cdd1d695aeff.png)  
+
 # Wazuh Syslog/Agent Research
