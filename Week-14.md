@@ -1,3 +1,42 @@
 # Sysmon Research
 
+# Sysmon and Wazuh
+
+## What is Sysmon?
+
+> Sysmon stands for System Monitor and is a system service that can be installed on Windows systems and logs system activity to the Windows event log. Some of the information that Sysmon is collecting includes process creations, network connections, file changes and creation
+
+## Install Sysmon
+
+Browse to: https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon on wks1 and click on “Download Sysmon”  
+![image](https://user-images.githubusercontent.com/56058382/205696173-4d0c7360-0f44-408b-a099-0e514a5eab67.png)  
+
+
+Use the following command: `./sysmon64.exe -i`  
+  
+This should prompt an install screen – accept all  
+![image](https://user-images.githubusercontent.com/56058382/205696384-0d2831b8-872f-4b08-9083-2c06a80c65f8.png)  
+
+Create a file name sysconfig.xml with the following [information](https://github.com/kjhopp/sec-350/blob/main/sysconfig.xml)  
+
+Use the following command to install the sysconfig.xml file:  
+![image](https://user-images.githubusercontent.com/56058382/205696667-81ac71ae-8b94-4312-928e-de83ff384b44.png)  
+  
+## Configure Wazuh to Detect and Collect Sysmon Events
+
+Edit the ossec.conf file:  
+![image](https://user-images.githubusercontent.com/56058382/205696823-40f70d48-494f-4546-a78b-0d7dfc128431.png)  
+  
+Add the following lines the file:  
+![image](https://user-images.githubusercontent.com/56058382/205696911-17365a45-5efb-451e-b420-02d26e768ae0.png)  
+  
+Restart the agent:  
+![image](https://user-images.githubusercontent.com/56058382/205697054-5e3c16d9-c6d0-4513-bb74-1b7753cec911.png)  
+  
+Add the following to local_rule.xml:  
+![image](https://user-images.githubusercontent.com/56058382/205697227-8d8873fb-7c16-4ef7-bdad-bb86245835ce.png)  
+  
+Restart manager:  
+![image](https://user-images.githubusercontent.com/56058382/205697387-702d51cf-2e2a-409d-a781-8b7c58c6c4c4.png)  
+
 # Wazuh Syslog/Agent Research
