@@ -1,7 +1,5 @@
 # Sysmon Research
 
-# Sysmon and Wazuh
-
 ## What is Sysmon?
 
 > Sysmon stands for System Monitor and is a system service that can be installed on Windows systems and logs system activity to the Windows event log. Some of the information that Sysmon is collecting includes process creations, network connections, file changes and creation
