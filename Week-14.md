@@ -71,3 +71,4 @@ Edit /var/ossec/etc/ossec.conf on zeek and add the following:
 Create a file /etc/rsyslog.d/wazuh.conf on zeek with the following:  
 ![image](https://user-images.githubusercontent.com/56058382/207130375-9617dfdb-81de-412d-9229-1dfc85471410.png)
 
+## Getting logs from vyos (edge01) to a Wazuh agent with rsyslog
