@@ -32,7 +32,7 @@ Restart the agent:
 ![image](https://user-images.githubusercontent.com/56058382/205697054-5e3c16d9-c6d0-4513-bb74-1b7753cec911.png)  
   
 Add the following to local_rule.xml:  
-![image](https://user-images.githubusercontent.com/56058382/205697227-8d8873fb-7c16-4ef7-bdad-bb86245835ce.png)  
+![image](https://user-images.githubusercontent.com/56058382/207098914-87382432-8fbb-4624-b684-eba947fc2b78.png)  
   
 Restart manager:  
 ![image](https://user-images.githubusercontent.com/56058382/205697387-702d51cf-2e2a-409d-a781-8b7c58c6c4c4.png)  
