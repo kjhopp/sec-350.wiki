@@ -55,20 +55,3 @@ That event should show up in the Windows event on wks1:
   
 That same event should show up on wazuh and you should be getting sysmon alerts:
 ![image](https://user-images.githubusercontent.com/56058382/205706059-40e1dcad-e81d-4070-ab1a-cdd1d695aeff.png)  
-
-# Wazuh Syslog/Agent Research
-> Extract Firewall Drop Messages from vyos to syslog on Wazuh
-
-Install a wazuh agent on zeek-katie  
-![image](https://user-images.githubusercontent.com/56058382/207129718-ca913f86-612f-4348-9977-2243ad8670dc.png)
-
-Edit /etc/rsyslog.conf (this was on log01 and need to do on zeek) 
-![image](https://user-images.githubusercontent.com/56058382/207129928-98a026ec-57d4-4ec0-b51f-af40bd0fe84b.png)
-
-Edit /var/ossec/etc/ossec.conf on zeek and add the following:  
-![image](https://user-images.githubusercontent.com/56058382/207130254-fc71640e-26cf-4c81-b04b-85bb18786d58.png)
-
-Create a file /etc/rsyslog.d/wazuh.conf on zeek with the following:  
-![image](https://user-images.githubusercontent.com/56058382/207130375-9617dfdb-81de-412d-9229-1dfc85471410.png)
-
-## Getting logs from vyos (edge01) to a Wazuh agent with rsyslog
